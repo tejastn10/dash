@@ -59,7 +59,8 @@ export default function Home() {
 			setPhase(Phase.Upload);
 			const uploadData = new Uint8Array(UPLOAD_SIZE_BYTES);
 			const uploadStart = performance.now();
-			await fetch("/api/upload", { method: "POST", body: uploadData });
+			const uploadRes = await fetch("/api/upload", { method: "POST", body: uploadData });
+			if (!uploadRes.ok) throw new Error(`Upload failed with status ${uploadRes.status}`);
 			const uploadMbps =
 				(uploadData.length * 8) / (1024 * 1024) / ((performance.now() - uploadStart) / 1000);
 			setUploadSpeed(Math.round(uploadMbps));

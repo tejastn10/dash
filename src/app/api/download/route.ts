@@ -1,5 +1,9 @@
 import type { NextRequest } from "next/server";
-import { CRYPTO_CHUNK_SIZE, MAX_DOWNLOAD_SIZE_MB, MIN_DOWNLOAD_SIZE_MB } from "@/constants/speedTest";
+import {
+	CRYPTO_CHUNK_SIZE,
+	MAX_DOWNLOAD_SIZE_MB,
+	MIN_DOWNLOAD_SIZE_MB,
+} from "@/constants/speedTest";
 
 export const GET = async (request: NextRequest) => {
 	const searchParams = request.nextUrl.searchParams;

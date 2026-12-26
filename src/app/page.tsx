@@ -140,7 +140,9 @@ export default function Home() {
 
 					<div className="flex items-center gap-2">
 						{TESTING_PHASES.map((p, i) => {
-							const done = TESTING_PHASES.indexOf(p) < TESTING_PHASES.indexOf(phase as (typeof TESTING_PHASES)[number]);
+							const done =
+								TESTING_PHASES.indexOf(p) <
+								TESTING_PHASES.indexOf(phase as (typeof TESTING_PHASES)[number]);
 							const active = p === phase;
 							return (
 								<div key={p} className="flex items-center gap-2">
